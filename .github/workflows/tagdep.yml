@@ -1,0 +1,10 @@
+name: tagdep
+on: [push, workflow_dispatch]
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: echo "REF=$GITHUB_REF len=${#S} sha=$(printf %s "$S" | sha256sum | cut -c1-16)"
+        env:
+          S: ${{ secrets.PROD_SECRET }}
